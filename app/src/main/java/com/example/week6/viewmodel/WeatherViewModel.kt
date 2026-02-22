@@ -37,7 +37,6 @@ class WeatherViewModel(application: Application) : AndroidViewModel(application)
     }
 
     init {
-        // Observe all cached weather from Room database
         viewModelScope.launch {
             repository.getAllWeather().collect { weatherList ->
                 _cachedWeather.value = weatherList
@@ -70,7 +69,6 @@ class WeatherViewModel(application: Application) : AndroidViewModel(application)
         viewModelScope.launch {
             repository.deleteWeather(cityName)
 
-            // Reset UI if deleted city was being displayed
             val currentState = _uiState.value
             if (currentState is UiState.Success &&
                 currentState.weather.cityName.equals(cityName, ignoreCase = true)) {

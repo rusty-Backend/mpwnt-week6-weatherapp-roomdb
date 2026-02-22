@@ -44,7 +44,6 @@ fun WeatherScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Search Input
         OutlinedTextField(
             value = cityInput,
             onValueChange = { cityInput = it },
@@ -55,7 +54,6 @@ fun WeatherScreen(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Search Button
         Button(
             onClick = { viewModel.fetchWeather(cityInput) },
             modifier = Modifier.fillMaxWidth()
@@ -108,7 +106,6 @@ fun WeatherScreen(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Weather Results
         when (val state = uiState) {
             is WeatherViewModel.UiState.Initial -> {
                 Text(
